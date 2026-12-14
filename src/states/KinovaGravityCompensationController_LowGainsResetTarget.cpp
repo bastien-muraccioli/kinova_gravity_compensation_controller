@@ -28,8 +28,7 @@ bool KinovaGravityCompensationController_LowGainsResetTarget::run(mc_control::fs
 {
   auto & ctl = static_cast<KinovaGravityCompensationController &>(ctl_);
 
-  auto extTorqueSensor = ctl.robot().device<mc_rbdyn::VirtualTorqueSensor>("ExtTorquesVirtSensor");
-  tau_ext_norm_ = extTorqueSensor.torques().norm();
+  tau_ext_norm_ = ctl.robot().externalTorques().norm();
 
   if(tau_ext_norm_ > tau_ext_norm_threshold_ && !compliant_){
     mc_rtc::log::info("Compliant mode activated");

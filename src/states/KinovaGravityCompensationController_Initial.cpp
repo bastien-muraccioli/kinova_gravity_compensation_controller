@@ -7,7 +7,7 @@ void KinovaGravityCompensationController_Initial::configure(const mc_rtc::Config
 void KinovaGravityCompensationController_Initial::start(mc_control::fsm::Controller & ctl_)
 {
   auto & ctl = static_cast<KinovaGravityCompensationController &>(ctl_);
-    // Enable feedback from external forces estimator
+  // Enable feedback from external forces estimator
   if (!ctl.datastore().call<bool>("EF_Estimator::isActive")) {
     ctl.datastore().call("EF_Estimator::toggleActive");
   }

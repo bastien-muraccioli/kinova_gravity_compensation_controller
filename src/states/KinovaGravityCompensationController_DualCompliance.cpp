@@ -40,8 +40,7 @@ bool KinovaGravityCompensationController_DualCompliance::run(mc_control::fsm::Co
 {
   auto & ctl = static_cast<KinovaGravityCompensationController &>(ctl_);
 
-  auto extTorqueSensor = ctl.robot().device<mc_rbdyn::VirtualTorqueSensor>("ExtTorquesVirtSensor");
-  tau_ext_EE_ = abs(extTorqueSensor.torques()[5]) + abs(extTorqueSensor.torques()[6]);
+  tau_ext_EE_ = abs(ctl.robot().externalTorques()[5]) + abs(ctl.robot().externalTorques()[6]);
 
   if(tau_ext_EE_ > tau_ext_threshold_ && !compliant_){
     mc_rtc::log::info("Compliant mode activated");
